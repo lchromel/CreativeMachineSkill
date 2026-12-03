@@ -8,6 +8,6 @@ dependencies:
       value: "yango-creative-machine"
       description: "Create and revise images, banners, videos, and creative experiments"
       transport: "streamable_http"
-      url: "https://creativemachiemcp-production.up.railway.app/mcp"
+      url: "https://mcp.yangocreativemachine.com/mcp"
 policy:
   allow_implicit_invocation: true

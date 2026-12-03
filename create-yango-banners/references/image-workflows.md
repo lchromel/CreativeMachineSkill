@@ -67,6 +67,8 @@ To generate from that analysis, call `generate_banner_experiment_images` with th
 
 ## New service modes and Icons
 
+For Yandex Eats dish photos, photo-based CRM map objects and promo stripes, use the [Yandex Eats workflow](yandex-eats.md). The standalone Icons controls below apply to the Icons workspace.
+
 Use [service inputs](service-inputs.md#additional-service-modes) and live capability
 schemas for Business 3D, Flare/Playful icons, Beri Zaryad, Power, Yango Scooters and
 City to City. The separate Icons web workspace still routes through `ride-hailing`

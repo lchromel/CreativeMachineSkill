@@ -1,7 +1,7 @@
 {
   "name": "create-yango-banners",
-  "revision": 23,
-  "content_sha256": "78180f6c0afcf5a4ce8db49b2d063bdb20f1b93e657de015013b528bde8c8192",
+  "revision": 29,
+  "content_sha256": "ddaa976f08b92e3238fc94f58438114b52a9fc833a38ae48d22c3eb8d4bb22bc",
   "skillstore_url": "https://skillstore.yandex-team.ru/skills/create-yango-banners",
   "github_url": "https://github.com/lchromel/CreativeMachineSkill"
 }

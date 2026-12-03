@@ -5,7 +5,7 @@ Read `get_banner_capabilities` before use. Convenience tools use snake_case;
 
 ## Brand and marks
 
-CRM brands are `yango`, `yandex-go`, `rides-for-business`. Business is a brand, not
+CRM brands include `yango`, `yandex-go`, `rides-for-business` and [`yandex-eats`](yandex-eats.md). Business is a brand, not
 an ordinary service icon. New Business packs use `brand="rides-for-business"`;
 legacy Go + Business service links remain supported. Business pill languages:
 `en`, `ru`, `am`, `kz`, `kg`, `uz`, `sr`. Set `business_pill_language` explicitly;

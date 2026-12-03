@@ -8,10 +8,10 @@ Install/update `create-yango-banners` and configure the MCP connection separatel
 | --- | --- |
 | Server name | `yango-creative-machine` |
 | Transport | Streamable HTTP |
-| MCP URL | `https://creativemachiemcp-production.up.railway.app/mcp` |
+| MCP URL | `https://mcp.yangocreativemachine.com/mcp` |
 | Authentication | `Authorization: Bearer <token>` |
 | Local credential name | `CREATIVE_MACHINE_API_TOKEN` (raw token, without `Bearer `) |
-| Public health check | `https://creativemachiemcp-production.up.railway.app/health` |
+| Public health check | `https://mcp.yangocreativemachine.com/health` |
 
 The website root is not the MCP endpoint; `/health` proves only that the process is alive. After your account is approved, create a personal token at [Account → MCP tokens](https://yango-production-60f5.up.railway.app/account#mcp-tokens). It is shown once, lasts 90 days and can be revoked there. The MCP server validates it with the generator on every HTTP request, including initialization and tool discovery, and forwards that same token for tools. It is also used for protected media downloads. Provider keys and Yandex Disk OAuth stay on the generator. Never put the personal token in a URL, a shared skill, a repository, or an agent reply.
 
@@ -39,7 +39,7 @@ Configure the same Codex host that will run the task. Merge this block into its 
 
 ```toml
 [mcp_servers.yango-creative-machine]
-url = "https://creativemachiemcp-production.up.railway.app/mcp"
+url = "https://mcp.yangocreativemachine.com/mcp"
 bearer_token_env_var = "CREATIVE_MACHINE_API_TOKEN"
 startup_timeout_sec = 30
 tool_timeout_sec = 1500
@@ -48,7 +48,7 @@ tool_timeout_sec = 1500
 Alternatively, register the connection with the CLI, then set the timeouts in the config:
 
 ```sh
-codex mcp add yango-creative-machine --url https://creativemachiemcp-production.up.railway.app/mcp --bearer-token-env-var CREATIVE_MACHINE_API_TOKEN
+codex mcp add yango-creative-machine --url https://mcp.yangocreativemachine.com/mcp --bearer-token-env-var CREATIVE_MACHINE_API_TOKEN
 ```
 
 Make the raw token available in the environment of the actual Codex process. Exporting it in one terminal does not configure an already-running desktop app. For a GUI that cannot inherit the variable, use its private HTTP-header setting / `http_headers` with `Authorization: Bearer <token>`, keeping the value out of shared files. Choose one credential method; remove a stale conflicting Authorization value when changing methods.
@@ -88,7 +88,7 @@ Merge the following into the project's `.mcp.json`, preserving existing server e
   "mcpServers": {
     "yango-creative-machine": {
       "type": "http",
-      "url": "https://creativemachiemcp-production.up.railway.app/mcp",
+      "url": "https://mcp.yangocreativemachine.com/mcp",
       "headers": {
         "Authorization": "Bearer ${CREATIVE_MACHINE_API_TOKEN}"
       },
