@@ -1,6 +1,6 @@
 ---
 name: create-yango-banners
-description: Create and revise Yango Creative Machine images, performance and CRM banners, banner animatics, Story, UGC, Food and RIDA videos, and creative experiments. Use for Yango-family services including Yandex Eats (Яндекс Еда) food photography and CRM, Garage, CIS/Yango Scooters, Power, Beri Zaryad and City to City, icons, layer editing, image glitch repair, editable builder links, media libraries, archives, and requested Yandex Disk sharing exclusively through Yango Creative Machine MCP. Also use for MCP installation, missing-token errors and connection repair; prepare a linked token file when needed before pausing media work.
+description: Create and revise Yango Creative Machine images, performance and CRM banners, banner animatics, Story, UGC, Food and RIDA videos, and creative experiments. Use for Yango-family services including Yango Delivery Express and Cargo photography, Yandex Eats (Яндекс Еда) food photography and CRM, Garage, CIS/Yango Scooters, Power, Beri Zaryad and City to City, icons, layer editing, image glitch repair, editable builder links, media libraries, archives, and requested Yandex Disk sharing exclusively through Yango Creative Machine MCP. Also use for MCP installation, missing-token errors and connection repair; prepare a linked token file when needed before pausing media work.
 ---
 
 # Create Yango Creatives
@@ -46,6 +46,10 @@ The brand determines logo identity. `logo_variant` (`logoVariant` in native payl
 Example brief: «создай баннер для yango в Абу Даби с оффером про скидки 30% на 3 первые поездки». Resolve Yango, Abu Dhabi/UAE, and the complete offer “30% на первые 3 поездки”; pass `brand="yango"`, `logo_variant="default"`, and preserve both the percentage and trip count in the approved copy. Ask only unresolved word, badge, layout and disclaimer choices. No brand question is needed here.
 
 For revisions preserve the existing brand unless the user names a replacement or reports a wrong logo. When repairing Yandex Go to Yango, set `brand="yango"` and re-render; use `logo_variant="default"` if the usual wordmark is wanted. A stored locale must not override the new brand. CRM uses its own brand and badge controls. Inspect the rendered logo against the requested brand when image inspection is available; an incorrect logo is not a finished result. Repair renderer branding with the same source and return the corrected asset and editor links.
+
+## Yango Delivery
+
+For Yango Delivery, Express or Cargo photography, use `generate_source_image(service="yango-delivery", style="photo")` with the exact market, scenario and vehicle from [Delivery Photo](references/service-inputs.md#yango-delivery-photo). Get the approved vehicles from `get_source_catalog(catalog="delivery")`. If a Yango performance banner is requested, render the resulting source with `brand="yango"`. For the Yandex Go Delivery wordmark on a performance banner, use `brand="yandex-go"` and `go_service="delivery"`.
 
 ## Yandex Eats · Яндекс Еда
 

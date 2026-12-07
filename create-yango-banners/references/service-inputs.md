@@ -87,6 +87,31 @@ Image Edit takes an existing image plus the specific requested change; it does n
 
 Checked against the generator's `/api/generate-image` handler and its mode-specific services, `app.js` request construction, `call_openai`, `call_driver_openai`, automotive/illustration/scooter/RIDA/Lucky prompt writers and `garage_catalog.garage_prompt`. The runtime capability response's `source_input_contract` is the compact field map. Visual quality remains stochastic; matching input fields proves routing parity, not identical pixels across runs.
 
+## Yango Delivery Photo
+
+Use `service="yango-delivery"`, `style="photo"` and the exact `country` from `get_source_catalog(catalog="delivery")`. Choose one approved vehicle ID per scenario in `delivery_options.vehicles_by_scenario`. Express (`express`, `express-with-clients`, `express-only-couriers`) uses an Express vehicle. Cargo (`cargo`, `cargo-with-clients`, `cargo-only-couriers`) uses a Cargo vehicle. `free-composition` accepts either kind available in the market and requires `situation_description`. For named scenarios, the Situation is optional. Treat `brief` as the Situation fallback.
+
+`count` is the total number of photos, 1–4. A single call can mix scenarios. The generator assigns photos in catalogue scenario order. If there are more selected scenarios than photos, it uses the first `count` scenarios. Split requests into batches if every selected scenario needs a photo. The generator applies the approved livery, courier outfit, packaging and photography guide. For a character reference, upload through `upload_source_image` with `service="yango-delivery"` and the selected country, then pass the returned URL as `face_reference_image_url`.
+
+Example for two different scenes in Azerbaijan:
+
+```json
+{
+  "service": "yango-delivery",
+  "style": "photo",
+  "country": "Azerbaijan",
+  "count": 2,
+  "delivery_options": {
+    "vehicles_by_scenario": {
+      "express-with-clients": "azerbaijan-306",
+      "cargo-only-couriers": "azerbaijan-314"
+    }
+  }
+}
+```
+
+For delivery-specific variations, make a new Delivery Photo request with the selected market, scenarios and approved vehicle references. The generic regenerate tool has no Delivery reference manifest. A Yango performance render uses `brand="yango"` with the selected source URL.
+
 ## Additional service modes
 
 All these services use stable service keys, not translated UI labels. Read
