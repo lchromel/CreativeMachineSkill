@@ -87,6 +87,47 @@ Image Edit takes an existing image plus the specific requested change; it does n
 
 Checked against the generator's `/api/generate-image` handler and its mode-specific services, `app.js` request construction, `call_openai`, `call_driver_openai`, automotive/illustration/scooter/RIDA/Lucky prompt writers and `garage_catalog.garage_prompt`. The runtime capability response's `source_input_contract` is the compact field map. Visual quality remains stochastic; matching input fields proves routing parity, not identical pixels across runs.
 
+## Yango Delivery Photo
+
+Use `service="yango-delivery"`, `style="photo"` and the exact `country` from `get_source_catalog(catalog="delivery")`. Choose one approved vehicle ID per scenario in `delivery_options.vehicles_by_scenario`. Express (`express`, `express-with-clients`, `express-only-couriers`) uses an Express vehicle. Cargo (`cargo`, `cargo-with-clients`, `cargo-only-couriers`) uses a Cargo vehicle. `free-composition` accepts either kind available in the market and requires `situation_description`. For named scenarios, the Situation is optional. Treat `brief` as the Situation fallback.
+
+`count` is the total number of photos, 1–4. A single call can mix scenarios. The generator assigns photos in catalogue scenario order. If there are more selected scenarios than photos, it uses the first `count` scenarios. Split requests into batches if every selected scenario needs a photo. The generator applies the approved livery, courier outfit, packaging and photography guide. For a character reference, upload through `upload_source_image` with `service="yango-delivery"` and the selected country, then pass the returned URL as `face_reference_image_url`.
+
+Example for two different scenes in Azerbaijan:
+
+```json
+{
+  "service": "yango-delivery",
+  "style": "photo",
+  "country": "Azerbaijan",
+  "count": 2,
+  "delivery_options": {
+    "vehicles_by_scenario": {
+      "express-with-clients": "azerbaijan-306",
+      "cargo-only-couriers": "azerbaijan-314"
+    }
+  }
+}
+```
+
+For delivery-specific variations, make a new Delivery Photo request with the selected market, scenarios and approved vehicle references. The generic regenerate tool has no Delivery reference manifest. A Yango performance render uses `brand="yango"` with the selected source URL.
+
+## Places, Transport, Heetch, Food and Taxi 3D
+
+| Web service | MCP service and style | Choose before generation |
+| --- | --- | --- |
+| Места (Yandex Go) | `places-go` / `places-photo` or `places-3d` | Select a Places market and describe the scene in `situation_description`. Photo also accepts `hero_description` and an uploaded `face_reference_image_url`. Both accept an uploaded `generation_reference_image_url`. Count is 1–4. |
+| Транспорт / Transport | `transport-go` or `transport-yango` / `transport-photo` or `transport-3d` | Supply country, `transport_options.scenes` and count 1–4. Go markets are Kazakhstan, Kyrgyzstan and Uzbekistan. Photo scenes include waiting, boarding, payment, window, interior, event and bus. For 3D select Simple geometry or Cinematic. The coins scene uses Simple geometry. Add a situation for event and choose enough images to cover every requested scene. |
+| Heetch | `heetch` / `heetch-photo` | Set `heetch_options.market` to `cote-divoire` or `zambia`, choose passenger, driver or couple, and select role-specific compositions from capabilities. One image per composition. Add Hero, Situation and up to one face reference, or two for a couple. |
+| Yango Food / Yandex Eats | `yango-food` or `yandex-eats` / `food-studio` or `food-people` | Upload 1–6 dish images using the matching service. Put their URLs in `food_options.source_image_urls` and choose 1–4 angles matching count. Use Studio for food and background direction, or People for country, people description and scene. Both use 3:2 landscape. See [Food photos and Eats CRM](yandex-eats.md). |
+| Ride-hailing / Такси | `ride-hailing` or `ride-hailing-go` / `ridehail-3d` | Set `ridehail_3d_options` for vehicle, paint, background, look, light and per-image angle. Put the object/story in Situation. For Price mode give the exact price or discount in `price`. Count is 1–4. |
+| 3D Objects, Lucky, Reference Scene | `three-d-objects` / `3d`, `lucky` / `lucky`, `reference-scene` / `reference-scene` | Use each mode's existing controls. The service IDs follow the web menu. |
+| Seedream Layers / Image Edit | `separate_seedream_layers` → `edit_seedream_layer` → `compose_seedream_layers`, or `edit_source_image` | See [image workflows](image-workflows.md) and look up the tool's request fields with `get_operation_contract`. |
+
+For regular Go taxi Photo and Drivers, use `ride-hailing-go` with the full market ID and tariff from `get_source_catalog("vehicles")`. The market catalogue includes Madagascar for Yango, and Turkey uses city-specific entries for Go Taxi. For standalone Go banners, specify `brand="yandex-go"` and the matching `go_service` when needed.
+
+For a Driver Challenge illustration select only `driver-challenge` in the relevant Yango Pro or Yandex Pro field. Give the prize and an approved example from `driver-challenge-examples` in `driver_challenge_options`. For Yango Pro select the car, moto or tuk-tuk reference in `yango_pro_illustration_reference`.
+
 ## Additional service modes
 
 All these services use stable service keys, not translated UI labels. Read
@@ -96,8 +137,8 @@ All these services use stable service keys, not translated UI labels. Read
 | --- | --- | --- |
 | `rides-for-business` / `3d` | Subject in Situation, approved CIS Business country; `business_background_color` is `#FFFD72` or `#081331`. No tariff/car required. | Situation. |
 | `ride-hailing` / `3d-icon`, `3d-icon-playful` | Object in Situation; required `icon_placement`: `map` fixes isometric, `promo` fixes straight level near-side. One transparent PNG per placement per call; no default two-angle pair. Up to four uploaded PNG content refs in `icon_reference_image_urls`; generator supplies style refs. Edit with original `style` + `icon_placement`; export through `export_3d_icons` at the same placement/angle/style and native density sizes. | Situation. |
-| `beri-zaryad-go` / `beri-zaryad-3d`, `beri-zaryad-photo` | CIS country; `beri_zaryad_options` controls solid/gradient background, photo compositions and refs. 3D requires Situation; Photo Hero/Situation optional. | Photo Hero; 3D Situation. |
-| `power` / `power-3d`, `power-photo` | Oman/UAE/Colombia, `power_options.station_id` from capabilities, solid/gradient background and photo refs/compositions. 3D requires Situation. | Photo Hero; 3D Situation. |
+| `beri-zaryad-go` / `beri-zaryad-3d`, `beri-zaryad-photo` | Approved markets include Turkey for Photo. Set `beri_zaryad_options.station_id` for Turkish station scenes. Use solid/gradient and a supported background preset for 3D. 3D requires Situation; Photo Hero/Situation optional. | Photo Hero; 3D Situation. |
+| `power` / `power-3d`, `power-photo` | Oman/UAE/Colombia. Select `power_options.station_id` for station compositions. Oman offers `relink-6`, `relink-8` and `relink-8-pedestal`. Use solid/gradient for 3D. 3D requires Situation. | Photo Hero; 3D Situation. |
 | `scooters-yango` / `scooter-3d-2`, `scooter-photo` | Colombia/Peru/UAE; existing `scooter_options` for creative mode and photo references/compositions. Required 3D Situation. `count` controls total, rather than CIS `scooter_options.concept_count`. | Photo Hero; 3D Situation. |
 | `city-to-city-cis` / `city-to-city-3d`, `city-to-city-photo`, `city-to-city-cinematic-3d` | Kazakhstan/Kyrgyzstan/Uzbekistan/Georgia/Armenia; required Situation for all styles. `city_to_city_options` sets yellow/yellow-gradient/purple-gradient, photo compositions and refs. | Situation. |
 
@@ -105,7 +146,7 @@ Beri/Power/Yango Scooters/City to City accept 1–4 images per call. For Photo,
 select distinct compositions and enough images to cover them; never silently
 increase the requested count. The typed options list their exact presets.
 Beri/Power photo composition/location refs are not Reference Scene inputs.
-Yango Scooters and CIS `scooters` are different services with different references.
+For `scooters` Photo, Turkey is available. For Go 3D use `scooter-3d-go` and `scooter_options.go_scene_type`, with an optional `go_background_color` from `get_source_catalog("scooter-go-backgrounds")`. The `offer` scene requires the exact offer text.
 
 Vehicle/tariff data, including Mauritania and Electro options, comes from the live
 catalogue; do not copy an old static list into a brief. Kazakhstan ordinary taxi
