@@ -1,6 +1,6 @@
 ---
 name: create-yango-banners
-description: Create and revise Yango Creative Machine images, performance and CRM banners, banner animatics, Story, UGC, Food and RIDA videos, and creative experiments. Use for Yango-family services including Yandex Eats (Яндекс Еда) food photography and CRM, Garage, CIS/Yango Scooters, Power, Beri Zaryad and City to City, icons, layer editing, image glitch repair, editable builder links, media libraries, archives, and requested Yandex Disk sharing exclusively through Yango Creative Machine MCP. Also use for MCP installation, missing-token errors and connection repair; prepare a linked token file when needed before pausing media work.
+description: Create Yango Creative Machine images, editable performance and CRM banners, animatics, UGC and Story videos through Creative Machine MCP. Covers Yango and Yandex Go taxi, Delivery, Places, Transport, Heetch, Yango Food, Yandex Eats, GOYA, Nom Nom, Rentals, Yango Drive, RIDA, Scooters, Power, Бери Заряд, Межгород, Garage, 3D and Seedream Layers. Also use for media editing, libraries, archive and Disk export, and MCP setup or connection repair.
 ---
 
 # Create Yango Creatives
@@ -47,9 +47,17 @@ Example brief: «создай баннер для yango в Абу Даби с о
 
 For revisions preserve the existing brand unless the user names a replacement or reports a wrong logo. When repairing Yandex Go to Yango, set `brand="yango"` and re-render; use `logo_variant="default"` if the usual wordmark is wanted. A stored locale must not override the new brand. CRM uses its own brand and badge controls. Inspect the rendered logo against the requested brand when image inspection is available; an incorrect logo is not a finished result. Repair renderer branding with the same source and return the corrected asset and editor links.
 
+## Choose the web service
+
+Read the live `image_generation_matrix` and `source_input_contract` from `get_banner_capabilities`. Use the service's own fields and preserve the named brand in the renderer. The [service input guide](references/service-inputs.md#places-transport-heetch-food-and-taxi-3d) covers Места, Транспорт, Heetch, Yango Food, Ride-hailing 3D, 3D Objects, Lucky, and Reference Scene. For Самокаты 3D Go read the approved scene and palette. Pick a station for Power or Бери Заряд when it appears in the frame. For Seedream Layers and Image Edit use the edit tools listed in `image_edit_workflows`.
+
+## Yango Delivery
+
+For Yango Delivery, Express or Cargo photography, use `generate_source_image(service="yango-delivery", style="photo")` with the exact market, scenario and vehicle from [Delivery Photo](references/service-inputs.md#yango-delivery-photo). Get the approved vehicles from `get_source_catalog(catalog="delivery")`. If a Yango performance banner is requested, render the resulting source with `brand="yango"`. For the Yandex Go Delivery wordmark on a performance banner, use `brand="yandex-go"` and `go_service="delivery"`.
+
 ## Yandex Eats · Яндекс Еда
 
-Read [Yandex Eats photos and CRM](references/yandex-eats.md) for Яндекс Еда, Яндекс Еды, Yandex Eats or Yandex Eda. Check the server's Eats capabilities. Generate Studio or People photos from dish references with `service="yandex-eats"` and `food_options`. For editable CRM use `brand="yandex-eats"`, `service="food"` and the Eats placement catalogue. Use the supplied photo directly for layout requests. Eats CRM map and promo icons use the CRM renderer, revision and export flow. Keep Yango Food video branding separate.
+Read [Yandex Eats photos and CRM](references/yandex-eats.md) for Яндекс Еда, Яндекс Еды, Yandex Eats or Yandex Eda. Check the server's Eats capabilities. Generate Studio or People photos from dish references with `service="yandex-eats"` and `food_options`. For editable CRM use `brand="yandex-eats"`, `service="food"` and the Eats placement catalogue. Use the supplied photo directly for layout requests. Eats CRM map and promo icons use the CRM renderer, revision and export flow. Use `service="yango-food"` for Yango Food photos.
 
 ## Choose distinct compositions for different creatives
 
@@ -147,10 +155,10 @@ Report completion only after the required MCP tool succeeds. Include a short pro
 ## Discover and route
 
 - `get_banner_capabilities` lists image services, styles, brands, placements, sizes and positioning limits.
-- `get_source_catalog` reads current `vehicles`, `garage`, or `glitch-repairs` options from the generator. Use the catalogue for exact country/city/car combinations, tariffs and repair IDs.
+- `get_source_catalog` reads live vehicle, Delivery, Garage, branding, photo/video Food, Scooter Go, driver challenge and repair catalogues. Use the catalogue for exact market, vehicle and reference IDs.
 - `get_operation_contract()` lists advanced tools. Call it with `tool_name` before an unfamiliar operation to see its native request fields and defaults. Advanced tools take a `payload` object with the upstream field names, commonly camelCase; convenience tools take snake_case arguments.
 - For source generation, first read [service inputs](references/service-inputs.md). For mode controls, Garage, scooters, countryside scenes, glitch repair or experiments, read [image workflows](references/image-workflows.md).
-- For video, first read [video workflows](references/video-workflows.md) and call `get_video_capabilities`. For every new video request, explicitly ask whether the user wants PERF (square 1:1, `outputType="performance"`) or SMM (vertical 9:16, `outputType="smm"`) when format is unstated; there is no format default. Use typed `write_video_prompt` → `submit_video` with identical settings and the returned digest. Collect duration, casting, transport, merch and each attachment role explicitly. Food UGC/Story use their own nested `food` settings and an additional returned `food_settings_digest`; preserve both digests. Dynamics is retired and needs no question. Choose merchandise IDs from one brand, including `yandex-go-ru-*` and `yandex-go-en-*` for Yandex Go. After success, show the video and offer `edit_video` for logo, packshot, copy, disclaimers and subtitles; apply already-requested editing without another generation. Reuse its returned library URL, including a full same-origin link. Requested automatic subtitles require `autoSubtitles=true`; for a failed edit follow the reference's error diagnosis before another submission.
+- For video, first read [video workflows](references/video-workflows.md) and call `get_video_capabilities`. For every new video request, explicitly ask whether the user wants PERF (square 1:1, `outputType="performance"`) or SMM (vertical 9:16, `outputType="smm"`) when format is unstated; there is no format default. Use typed `write_video_prompt` → `submit_video` with identical settings and the returned digest. Collect duration, casting, transport, merch and each attachment role explicitly. Food and Nom Nom use nested `food` settings and the returned `food_settings_digest`. Choose Yango Food, GOYA or Yandex Eats explicitly when applicable. For Yandex Go Rentals or Yango Drive, use the self-drive `videoService` and `role="renter"`. When removing manufacturer logos, retain any returned `debadged_car_image_url` for the same setup. Dynamics is retired and needs no question. Choose merchandise IDs from one brand, including `yandex-go-ru-*` and `yandex-go-en-*` for Yandex Go. After success, show the video and offer `edit_video` for logo, packshot, copy, disclaimers and subtitles; apply already-requested editing without another generation. Reuse its returned library URL, including a full same-origin link. Requested automatic subtitles require `autoSubtitles=true`; for a failed edit follow the reference's error diagnosis before another submission.
 
 - For multiple source images, detailed performance/CRM options, native render matrices, library operations or builder state serialization, read [advanced API](references/advanced-api.md).
 
